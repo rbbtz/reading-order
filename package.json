@@ -1,0 +1,7 @@
+{
+  "name": "reading-order",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "bin": "bin/reading-order.js",  "scripts": { "test": "node --test" }
+}

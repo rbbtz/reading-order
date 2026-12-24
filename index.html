@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading Order</title>
+<meta name="description" content="Sorts a public website's PDFs into what to fix first, what to retire and what the accessibility rule may excuse.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23c9e2f7'/%3E%3Cpath d='M4 24h24v4H4z' fill='%2314284a'/%3E%3Cpath d='M7 19h18v4H7zM7 13h18v4H7zM9 7h18v4H9z' fill='%23fff' stroke='%2314284a' stroke-width='1.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header>
+  <p class="name">Reading Order</p>
+  <h1 id="headline"></h1>
+  <p id="sub"></p>
+</header>
+<main>
+  <section class="desk" id="desk" aria-label="The files, sorted into four piles"></section>
+  <section class="time">
+    <h2>Will it be done in time?</h2>
+    <div>
+      <div class="set"><label>Who you serve<select id="who"></select></label><label>Hours a week for this <b id="hoursay"></b><input type="range" id="hours" min="0" max="20" step="0.5" value="1"></label></div>
+      <p class="answer" id="answer" aria-live="polite"></p>
+      <details><summary>Change how long each repair takes</summary><p>These are my starting guesses, in minutes. Time a few of your own and put the real numbers here.</p><div class="rates" id="rates"></div></details>
+    </div>
+  </section>
+  <section>
+    <h2>Check your own PDFs</h2>
+    <div><p>Choose as many as you like. They are read in your browser and never uploaded.</p>
+    <p class="acts"><label class="btn">Choose PDFs<input type="file" id="file" multiple accept="application/pdf,.pdf"></label> <button type="button" id="save">Download the worklist</button> <button type="button" id="reset" hidden>Go back to the sample</button></p>
+    <p id="said" role="status"></p>
+    <p>For a whole website's worth, run it on a folder:</p><pre>node bin/reading-order.js ./pdfs report.csv</pre></div>
+  </section>
+  <section>
+    <h2>How it sorts</h2>
+    <div><p>The rule excuses some documents that were posted before the deadline and are not used to apply for, gain access to or take part in a service. Forms and files with names like “permit” or “bill” are treated as in use. You can overrule that on any file. An excused file still has to be made accessible when someone asks for it.</p><p>A machine can find missing tags, labels and descriptions. It cannot tell whether a description is any good or the order makes sense. That is why the last pile still needs a person.</p></div>
+  </section>
+  <footer>
+    <p>The town and its files are invented. The results are real: each file was built with these faults and read by this tool. Deadlines are from the <a href="https://www.federalregister.gov/documents/2026/04/20/2026-07663/extension-of-compliance-dates-for-nondiscrimination-on-the-basis-of-disability-accessibility-of-web">Justice Department rule of April 20, 2026</a>. This is a way to plan the work, not legal advice.</p>
+    <p>An independent portfolio project by <a href="https://github.com/rbbtz">Rob Betz</a>.</p>
+  </footer>
+</main>
+<script src="data/sample.js"></script>
+<script src="src/pdf.js"></script>
+<script src="src/triage.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
