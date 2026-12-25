@@ -4,7 +4,7 @@
 
 **[Open the live demo](https://rbbtz.github.io/reading-order/)**
 
-![Four colored trays on a pale blue desk sorting 26 PDFs into fix first, retire, may be excused and check by hand](docs/screenshot.png)
+![Four trays on a blue desk sorting 26 PDFs into fix first, retire, may be excused and check by hand](docs/screenshot.png)
 
 The town is invented. The files were built with real faults and read by this tool.
 
@@ -48,6 +48,8 @@ node bin/reading-order.js ./pdfs report.csv
 ## Why it looks this way
 
 The page is a clerk's desk with four trays. Sorting paper into piles is a job this reader already knows. The typeface is Lexend, which was designed to be easier to read.
+
+The colors come from one set in _A Dictionary of Color Combinations_, which Sanzo Wada began in the 1930s. Every project of mine uses the same set.
 
 ## Limits
 
